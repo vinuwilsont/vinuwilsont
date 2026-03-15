@@ -1,14 +1,14 @@
 import sql from "mssql";
 
 const config: sql.config = {
-  server: process.env.DB_SERVER || "localhost",
+  server: process.env.DB_SERVER || "",
   database: process.env.DB_DATABASE || "TabletWeaningDB",
-  user: process.env.DB_USER || "sa",
+  user: process.env.DB_USER || "",
   password: process.env.DB_PASSWORD || "",
   port: parseInt(process.env.DB_PORT || "1433", 10),
   options: {
-    encrypt: false,
-    trustServerCertificate: true,
+    encrypt: true,
+    trustServerCertificate: false,
   },
 };
 

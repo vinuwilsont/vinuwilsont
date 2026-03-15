@@ -1,11 +1,8 @@
 -- Database initialization script for Tablet Weaning Calculator
--- Run this against your SQL Server instance to set up the schema
-
-CREATE DATABASE TabletWeaningDB;
-GO
-
-USE TabletWeaningDB;
-GO
+-- Run this in your Azure SQL database via Azure Portal Query Editor or SSMS/ADS
+--
+-- Step 1: Create the database in Azure Portal (or via Azure CLI)
+-- Step 2: Connect to the database and run the statements below
 
 -- Stores each weaning schedule session
 CREATE TABLE WeaningSession (
@@ -18,7 +15,6 @@ CREATE TABLE WeaningSession (
     pills_5mg_initial INT NOT NULL,
     created_at DATETIME2 DEFAULT GETDATE()
 );
-GO
 
 -- Stores daily schedule entries for each session
 CREATE TABLE DailySchedule (
@@ -33,7 +29,5 @@ CREATE TABLE DailySchedule (
     pills_5mg_remaining INT NOT NULL,
     note NVARCHAR(255) NULL
 );
-GO
 
 CREATE INDEX IX_DailySchedule_SessionId ON DailySchedule(session_id);
-GO
